@@ -12,22 +12,23 @@ const GRID_HEIGHT = ROWS * CELL_SIZE;
 // Temple image positioning (the dark area in the temple image)
 const TEMPLE_WIDTH = 800;
 const TEMPLE_HEIGHT = 890;
-const GRID_OFFSET_X = 310; // X offset within temple for game grid (doorway center)
-const GRID_OFFSET_Y = 335; // Y offset within temple for game grid (on temple step)
+const GRID_OFFSET_X = 300; // X offset within temple for game grid (-10px left)
+const GRID_OFFSET_Y = 330; // Y offset within temple for game grid (325 + 5px down)
 
 // Window positions within temple for UI panels (inside dark areas)
-const LEFT_WINDOW_X = 132; // X offset for left window dark area (+60px right)
-const LEFT_WINDOW_Y = 475; // Y offset for left window dark area (+75px down)
+const LEFT_WINDOW_X = 152; // X offset for left window dark area (+20px right)
+const LEFT_WINDOW_Y = 515; // Y offset for left window dark area (+40px down)
 const LEFT_WINDOW_WIDTH = 70;
 const LEFT_WINDOW_HEIGHT = 150;
 
-const RIGHT_WINDOW_X = 550; // X offset for right window dark area (-110px left)
-const RIGHT_WINDOW_Y = 475; // Y offset for right window dark area (+75px down)
+const RIGHT_WINDOW_X = 570; // X offset for right window dark area (+20px right)
+const RIGHT_WINDOW_Y = 515; // Y offset for right window dark area (+40px down)
 const RIGHT_WINDOW_WIDTH = 70;
 const RIGHT_WINDOW_HEIGHT = 150;
 
 // Top circular window for next piece preview
-const TOP_WINDOW_CENTER_Y = 160; // Y offset for circular window center (+75px down)
+const TOP_WINDOW_CENTER_Y = 190; // Y offset for circular window center (+30px down)
+const TOP_WINDOW_CENTER_X_OFFSET = -20; // X offset for circular window (-20px left)
 
 // Timing constants
 const BASE_DROP_INTERVAL = 1000; // ms between drops
@@ -520,9 +521,9 @@ export default function TetrisGame() {
       
       // Draw next piece preview (in the circle at top of temple - dark area)
       if (state.nextPiece) {
-        const previewCenterX = templeX + TEMPLE_WIDTH / 2;
+        const previewCenterX = templeX + TEMPLE_WIDTH / 2 + TOP_WINDOW_CENTER_X_OFFSET;
         const previewCenterY = templeY + TOP_WINDOW_CENTER_Y;
-        const previewScale = 0.5;
+        const previewScale = 1.0; // Same size as game field
         
         const shape = SHAPES[state.nextPiece.type][0];
         const color = COLORS[state.nextPiece.type as keyof typeof COLORS];
@@ -585,13 +586,13 @@ export default function TetrisGame() {
       
       // Right panel - Controls (inside right window dark area)
       const rightWindowCenterX = templeX + RIGHT_WINDOW_X + RIGHT_WINDOW_WIDTH / 2;
-      const rightWindowTopY = templeY + RIGHT_WINDOW_Y + 12;
+      const rightWindowTopY = templeY + RIGHT_WINDOW_Y + 15;
       
-      ctx.font = 'bold 9px "Fira Code", monospace';
+      ctx.font = 'bold 11px "Fira Code", monospace';
       ctx.fillStyle = '#ffd700';
       ctx.fillText('CONTROLS', rightWindowCenterX, rightWindowTopY);
       
-      ctx.font = '8px "Fira Code", monospace';
+      ctx.font = '12px "Fira Code", monospace';
       ctx.fillStyle = '#ffffff';
       const controls = [
         '\u2190 Left',
@@ -602,7 +603,7 @@ export default function TetrisGame() {
         'P Pause',
       ];
       controls.forEach((text, i) => {
-        ctx.fillText(text, rightWindowCenterX, rightWindowTopY + 14 + i * 16);
+        ctx.fillText(text, rightWindowCenterX, rightWindowTopY + 16 + i * 18);
       });
       
       // Draw overlays
