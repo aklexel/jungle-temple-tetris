@@ -3,7 +3,7 @@ import bgImage from '@assets/bg27_1765651480664.png';
 import templeImage from '@assets/main2_1765651423070.png';
 
 // ==================== GAME CONFIGURATION ====================
-const CELL_SIZE = 18; // Size of each cell in pixels (smaller for narrower field)
+const CELL_SIZE = 19; // Size of each cell in pixels
 const COLS = 10; // Grid width
 const ROWS = 20; // Grid height
 const GRID_WIDTH = COLS * CELL_SIZE;
@@ -13,21 +13,21 @@ const GRID_HEIGHT = ROWS * CELL_SIZE;
 const TEMPLE_WIDTH = 800;
 const TEMPLE_HEIGHT = 890;
 const GRID_OFFSET_X = 310; // X offset within temple for game grid (doorway center)
-const GRID_OFFSET_Y = 280; // Y offset within temple for game grid (moved down to step)
+const GRID_OFFSET_Y = 335; // Y offset within temple for game grid (on temple step)
 
 // Window positions within temple for UI panels (inside dark areas)
-const LEFT_WINDOW_X = 72; // X offset for left window dark area
-const LEFT_WINDOW_Y = 400; // Y offset for left window dark area
+const LEFT_WINDOW_X = 132; // X offset for left window dark area (+60px right)
+const LEFT_WINDOW_Y = 475; // Y offset for left window dark area (+75px down)
 const LEFT_WINDOW_WIDTH = 70;
 const LEFT_WINDOW_HEIGHT = 150;
 
-const RIGHT_WINDOW_X = 660; // X offset for right window dark area
-const RIGHT_WINDOW_Y = 400; // Y offset for right window dark area
+const RIGHT_WINDOW_X = 550; // X offset for right window dark area (-110px left)
+const RIGHT_WINDOW_Y = 475; // Y offset for right window dark area (+75px down)
 const RIGHT_WINDOW_WIDTH = 70;
 const RIGHT_WINDOW_HEIGHT = 150;
 
 // Top circular window for next piece preview
-const TOP_WINDOW_CENTER_Y = 85; // Y offset for circular window center (dark area)
+const TOP_WINDOW_CENTER_Y = 160; // Y offset for circular window center (+75px down)
 
 // Timing constants
 const BASE_DROP_INTERVAL = 1000; // ms between drops
