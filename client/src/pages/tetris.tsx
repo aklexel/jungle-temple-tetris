@@ -3,7 +3,7 @@ import bgImage from '@assets/bg27_1765651480664.png';
 import templeImage from '@assets/main2_1765651423070.png';
 
 // ==================== GAME CONFIGURATION ====================
-const CELL_SIZE = 24; // Size of each cell in pixels (configurable)
+const CELL_SIZE = 20; // Size of each cell in pixels (configurable)
 const COLS = 10; // Grid width
 const ROWS = 20; // Grid height
 const GRID_WIDTH = COLS * CELL_SIZE;
@@ -12,8 +12,8 @@ const GRID_HEIGHT = ROWS * CELL_SIZE;
 // Temple image positioning (the dark area in the temple image)
 const TEMPLE_WIDTH = 800;
 const TEMPLE_HEIGHT = 890;
-const GRID_OFFSET_X = 280; // X offset within temple for game grid (doorway)
-const GRID_OFFSET_Y = 200; // Y offset within temple for game grid (doorway)
+const GRID_OFFSET_X = 300; // X offset within temple for game grid (doorway center)
+const GRID_OFFSET_Y = 220; // Y offset within temple for game grid (doorway top)
 
 // Window positions within temple for UI panels
 const LEFT_WINDOW_X = 58; // X offset for left window
