@@ -3,7 +3,7 @@ import bgImage from '@assets/bg27_1765651480664.png';
 import templeImage from '@assets/main2_1765651423070.png';
 
 // ==================== GAME CONFIGURATION ====================
-const CELL_SIZE = 20; // Size of each cell in pixels (configurable)
+const CELL_SIZE = 18; // Size of each cell in pixels (smaller for narrower field)
 const COLS = 10; // Grid width
 const ROWS = 20; // Grid height
 const GRID_WIDTH = COLS * CELL_SIZE;
@@ -12,19 +12,22 @@ const GRID_HEIGHT = ROWS * CELL_SIZE;
 // Temple image positioning (the dark area in the temple image)
 const TEMPLE_WIDTH = 800;
 const TEMPLE_HEIGHT = 890;
-const GRID_OFFSET_X = 300; // X offset within temple for game grid (doorway center)
-const GRID_OFFSET_Y = 220; // Y offset within temple for game grid (doorway top)
+const GRID_OFFSET_X = 310; // X offset within temple for game grid (doorway center)
+const GRID_OFFSET_Y = 280; // Y offset within temple for game grid (moved down to step)
 
-// Window positions within temple for UI panels
-const LEFT_WINDOW_X = 58; // X offset for left window
-const LEFT_WINDOW_Y = 385; // Y offset for left window
-const LEFT_WINDOW_WIDTH = 95;
-const LEFT_WINDOW_HEIGHT = 180;
+// Window positions within temple for UI panels (inside dark areas)
+const LEFT_WINDOW_X = 72; // X offset for left window dark area
+const LEFT_WINDOW_Y = 400; // Y offset for left window dark area
+const LEFT_WINDOW_WIDTH = 70;
+const LEFT_WINDOW_HEIGHT = 150;
 
-const RIGHT_WINDOW_X = 648; // X offset for right window
-const RIGHT_WINDOW_Y = 385; // Y offset for right window
-const RIGHT_WINDOW_WIDTH = 95;
-const RIGHT_WINDOW_HEIGHT = 180;
+const RIGHT_WINDOW_X = 660; // X offset for right window dark area
+const RIGHT_WINDOW_Y = 400; // Y offset for right window dark area
+const RIGHT_WINDOW_WIDTH = 70;
+const RIGHT_WINDOW_HEIGHT = 150;
+
+// Top circular window for next piece preview
+const TOP_WINDOW_CENTER_Y = 85; // Y offset for circular window center (dark area)
 
 // Timing constants
 const BASE_DROP_INTERVAL = 1000; // ms between drops
@@ -515,11 +518,11 @@ export default function TetrisGame() {
         }
       }
       
-      // Draw next piece preview (in the circle at top of temple)
+      // Draw next piece preview (in the circle at top of temple - dark area)
       if (state.nextPiece) {
         const previewCenterX = templeX + TEMPLE_WIDTH / 2;
-        const previewCenterY = templeY + 55;
-        const previewScale = 0.6;
+        const previewCenterY = templeY + TOP_WINDOW_CENTER_Y;
+        const previewScale = 0.5;
         
         const shape = SHAPES[state.nextPiece.type][0];
         const color = COLORS[state.nextPiece.type as keyof typeof COLORS];
@@ -549,57 +552,57 @@ export default function TetrisGame() {
         }
       }
       
-      // Draw UI panels inside temple windows (transparent background)
+      // Draw UI panels inside temple windows (inside dark areas)
       ctx.textAlign = 'center';
       
-      // Left panel - Score and Level (inside left window)
+      // Left panel - Score and Level (inside left window dark area)
       const leftWindowCenterX = templeX + LEFT_WINDOW_X + LEFT_WINDOW_WIDTH / 2;
-      const leftWindowTopY = templeY + LEFT_WINDOW_Y + 25;
-      
-      ctx.font = 'bold 14px "Fira Code", monospace';
-      ctx.fillStyle = '#ffd700';
-      ctx.fillText('SCORE', leftWindowCenterX, leftWindowTopY);
-      
-      ctx.font = '16px "Fira Code", monospace';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(state.score.toString(), leftWindowCenterX, leftWindowTopY + 22);
-      
-      ctx.font = 'bold 14px "Fira Code", monospace';
-      ctx.fillStyle = '#ffd700';
-      ctx.fillText('LEVEL', leftWindowCenterX, leftWindowTopY + 55);
-      
-      ctx.font = '16px "Fira Code", monospace';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(state.level.toString(), leftWindowCenterX, leftWindowTopY + 77);
-      
-      ctx.font = 'bold 14px "Fira Code", monospace';
-      ctx.fillStyle = '#ffd700';
-      ctx.fillText('LINES', leftWindowCenterX, leftWindowTopY + 110);
-      
-      ctx.font = '16px "Fira Code", monospace';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(state.linesCleared.toString(), leftWindowCenterX, leftWindowTopY + 132);
-      
-      // Right panel - Controls (inside right window)
-      const rightWindowCenterX = templeX + RIGHT_WINDOW_X + RIGHT_WINDOW_WIDTH / 2;
-      const rightWindowTopY = templeY + RIGHT_WINDOW_Y + 20;
+      const leftWindowTopY = templeY + LEFT_WINDOW_Y + 15;
       
       ctx.font = 'bold 11px "Fira Code", monospace';
       ctx.fillStyle = '#ffd700';
+      ctx.fillText('SCORE', leftWindowCenterX, leftWindowTopY);
+      
+      ctx.font = '12px "Fira Code", monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(state.score.toString(), leftWindowCenterX, leftWindowTopY + 16);
+      
+      ctx.font = 'bold 11px "Fira Code", monospace';
+      ctx.fillStyle = '#ffd700';
+      ctx.fillText('LEVEL', leftWindowCenterX, leftWindowTopY + 40);
+      
+      ctx.font = '12px "Fira Code", monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(state.level.toString(), leftWindowCenterX, leftWindowTopY + 56);
+      
+      ctx.font = 'bold 11px "Fira Code", monospace';
+      ctx.fillStyle = '#ffd700';
+      ctx.fillText('LINES', leftWindowCenterX, leftWindowTopY + 80);
+      
+      ctx.font = '12px "Fira Code", monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(state.linesCleared.toString(), leftWindowCenterX, leftWindowTopY + 96);
+      
+      // Right panel - Controls (inside right window dark area)
+      const rightWindowCenterX = templeX + RIGHT_WINDOW_X + RIGHT_WINDOW_WIDTH / 2;
+      const rightWindowTopY = templeY + RIGHT_WINDOW_Y + 12;
+      
+      ctx.font = 'bold 9px "Fira Code", monospace';
+      ctx.fillStyle = '#ffd700';
       ctx.fillText('CONTROLS', rightWindowCenterX, rightWindowTopY);
       
-      ctx.font = '10px "Fira Code", monospace';
+      ctx.font = '8px "Fira Code", monospace';
       ctx.fillStyle = '#ffffff';
       const controls = [
         '\u2190 Left',
         '\u2192 Right',
         '\u2191 Rotate',
         '\u2193 Drop',
-        '\u25AC Hard',
+        'SPACE Hard',
         'P Pause',
       ];
       controls.forEach((text, i) => {
-        ctx.fillText(text, rightWindowCenterX, rightWindowTopY + 20 + i * 22);
+        ctx.fillText(text, rightWindowCenterX, rightWindowTopY + 14 + i * 16);
       });
       
       // Draw overlays
