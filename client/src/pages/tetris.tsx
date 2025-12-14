@@ -28,10 +28,10 @@ const RIGHT_WINDOW_HEIGHT = 150;
 
 // Top circular window for next piece preview
 const TOP_WINDOW_CENTER_Y = 190; // Y offset for circular window center (+30px down)
-const TOP_WINDOW_CENTER_X_OFFSET = 0; // X offset for circular window (+20px right)
+const TOP_WINDOW_CENTER_X_OFFSET = -10; // X offset for circular window (-10px left)
 
 // Debug mode
-const DEBUG_MODE = true; // Set to false to disable debug overlay
+const DEBUG_MODE = false; // Set to true to enable debug overlay
 
 // Timing constants
 const BASE_DROP_INTERVAL = 1000; // ms between drops
