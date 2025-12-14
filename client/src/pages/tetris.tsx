@@ -12,12 +12,12 @@ const GRID_HEIGHT = ROWS * CELL_SIZE;
 // Temple image positioning (the dark area in the temple image)
 const TEMPLE_WIDTH = 800;
 const TEMPLE_HEIGHT = 890;
-const GRID_OFFSET_X = 300; // X offset within temple for game grid (-10px left)
-const GRID_OFFSET_Y = 330; // Y offset within temple for game grid (325 + 5px down)
+const GRID_OFFSET_X = 300; // X offset within temple for game grid
+const GRID_OFFSET_Y = 341; // Y offset within temple for game grid (+11px down)
 
 // Window positions within temple for UI panels (inside dark areas)
-const LEFT_WINDOW_X = 152; // X offset for left window dark area (+20px right)
-const LEFT_WINDOW_Y = 515; // Y offset for left window dark area (+40px down)
+const LEFT_WINDOW_X = 137; // X offset for left window dark area (-15px left)
+const LEFT_WINDOW_Y = 515; // Y offset for left window dark area
 const LEFT_WINDOW_WIDTH = 70;
 const LEFT_WINDOW_HEIGHT = 150;
 
@@ -28,7 +28,7 @@ const RIGHT_WINDOW_HEIGHT = 150;
 
 // Top circular window for next piece preview
 const TOP_WINDOW_CENTER_Y = 190; // Y offset for circular window center (+30px down)
-const TOP_WINDOW_CENTER_X_OFFSET = -20; // X offset for circular window (-20px left)
+const TOP_WINDOW_CENTER_X_OFFSET = 0; // X offset for circular window (+20px right)
 
 // Debug mode
 const DEBUG_MODE = true; // Set to false to disable debug overlay
@@ -623,10 +623,10 @@ export default function TetrisGame() {
       ctx.font = '12px "Fira Code", monospace';
       ctx.fillStyle = '#ffffff';
       const controls = [
-        '\u2190 Left',
-        '\u2192 Right',
+        '\u2190 Move Left',
+        '\u2192 Move Right',
         '\u2191 Rotate',
-        '\u2193 Drop',
+        '\u2193 Soft Drop',
         '\u25AC Hard Drop',
         'P Pause',
       ];
