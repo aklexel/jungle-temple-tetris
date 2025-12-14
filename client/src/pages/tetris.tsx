@@ -30,6 +30,9 @@ const RIGHT_WINDOW_HEIGHT = 150;
 const TOP_WINDOW_CENTER_Y = 190; // Y offset for circular window center (+30px down)
 const TOP_WINDOW_CENTER_X_OFFSET = -20; // X offset for circular window (-20px left)
 
+// Debug mode
+const DEBUG_MODE = true; // Set to false to disable debug overlay
+
 // Timing constants
 const BASE_DROP_INTERVAL = 1000; // ms between drops
 const SOFT_DROP_INTERVAL = 50; // ms for soft drop
@@ -174,6 +177,7 @@ export default function TetrisGame() {
   const bgImageRef = useRef<HTMLImageElement | null>(null);
   const templeImageRef = useRef<HTMLImageElement | null>(null);
   const imagesLoaded = useRef(false);
+  const mousePosition = useRef({ x: 0, y: 0 });
 
   // Create a new random piece
   const createPiece = useCallback((type?: string): Piece => {
@@ -429,9 +433,28 @@ export default function TetrisGame() {
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
     
+    // Mouse tracking for debug mode
+    const handleMouseMove = (e: MouseEvent) => {
+      const canvas = canvasRef.current;
+      if (canvas) {
+        const rect = canvas.getBoundingClientRect();
+        mousePosition.current = {
+          x: Math.round(e.clientX - rect.left),
+          y: Math.round(e.clientY - rect.top),
+        };
+      }
+    };
+    
+    if (DEBUG_MODE) {
+      window.addEventListener('mousemove', handleMouseMove);
+    }
+    
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
+      if (DEBUG_MODE) {
+        window.removeEventListener('mousemove', handleMouseMove);
+      }
     };
   }, [initGame, togglePause, rotatePiece, hardDrop, movePiece]);
 
@@ -586,12 +609,17 @@ export default function TetrisGame() {
       
       // Right panel - Controls (inside right window dark area)
       const rightWindowCenterX = templeX + RIGHT_WINDOW_X + RIGHT_WINDOW_WIDTH / 2;
+      const rightWindowLeftX = templeX + RIGHT_WINDOW_X + 5;
       const rightWindowTopY = templeY + RIGHT_WINDOW_Y + 15;
       
+      // Header centered
+      ctx.textAlign = 'center';
       ctx.font = 'bold 11px "Fira Code", monospace';
       ctx.fillStyle = '#ffd700';
       ctx.fillText('CONTROLS', rightWindowCenterX, rightWindowTopY);
       
+      // Controls left-aligned
+      ctx.textAlign = 'left';
       ctx.font = '12px "Fira Code", monospace';
       ctx.fillStyle = '#ffffff';
       const controls = [
@@ -599,12 +627,15 @@ export default function TetrisGame() {
         '\u2192 Right',
         '\u2191 Rotate',
         '\u2193 Drop',
-        'SPACE Hard',
+        '\u25AC Hard Drop',
         'P Pause',
       ];
       controls.forEach((text, i) => {
-        ctx.fillText(text, rightWindowCenterX, rightWindowTopY + 16 + i * 18);
+        ctx.fillText(text, rightWindowLeftX, rightWindowTopY + 16 + i * 18);
       });
+      
+      // Reset text align for other elements
+      ctx.textAlign = 'center';
       
       // Draw overlays
       if (state.gameOver) {
@@ -633,6 +664,40 @@ export default function TetrisGame() {
         ctx.font = '24px "Fira Code", monospace';
         ctx.fillStyle = '#ffffff';
         ctx.fillText('Press P to continue', canvas.width / 2, canvas.height / 2 + 30);
+      }
+      
+      // Debug overlay
+      if (DEBUG_MODE) {
+        ctx.textAlign = 'left';
+        ctx.font = '12px "Fira Code", monospace';
+        ctx.fillStyle = '#ffffff';
+        
+        const debugInfo = [
+          'DEBUG MODE',
+          '--- Game Field ---',
+          `Position: (${Math.round(gridX)}, ${Math.round(gridY)})`,
+          `Size: ${GRID_WIDTH}x${GRID_HEIGHT}px`,
+          `Cells: ${COLS}x${ROWS}, Cell: ${CELL_SIZE}px`,
+          `Offset: X=${GRID_OFFSET_X}, Y=${GRID_OFFSET_Y}`,
+          '',
+          '--- Score Panel ---',
+          `Position: (${Math.round(templeX + LEFT_WINDOW_X)}, ${Math.round(templeY + LEFT_WINDOW_Y)})`,
+          `Size: ${LEFT_WINDOW_WIDTH}x${LEFT_WINDOW_HEIGHT}px`,
+          '',
+          '--- Controls Panel ---',
+          `Position: (${Math.round(templeX + RIGHT_WINDOW_X)}, ${Math.round(templeY + RIGHT_WINDOW_Y)})`,
+          `Size: ${RIGHT_WINDOW_WIDTH}x${RIGHT_WINDOW_HEIGHT}px`,
+          '',
+          '--- Next Piece ---',
+          `Center: (${Math.round(templeX + TEMPLE_WIDTH / 2 + TOP_WINDOW_CENTER_X_OFFSET)}, ${Math.round(templeY + TOP_WINDOW_CENTER_Y)})`,
+        ];
+        
+        debugInfo.forEach((line, i) => {
+          ctx.fillText(line, 10, 20 + i * 14);
+        });
+        
+        // Mouse position in bottom left
+        ctx.fillText(`Cursor: (${mousePosition.current.x}, ${mousePosition.current.y})`, 10, canvas.height - 10);
       }
     }
   }, [getGhostPosition, getPieceBlocks]);
